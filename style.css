@@ -1,0 +1,60 @@
+:root{
+    --n-dots: 18;
+    --n-rings: 36;
+    --dot-d: 0.75em;
+    --ring-r: 5em;
+    --torus-r: 8em;
+    --t: 2s;
+}
+
+body{
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    perspective: 20em;
+    perspective-origin: 50% calc(50% - 10em);
+    background: #000;
+    color: #fff;
+}
+
+div{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+}
+
+.assembly{
+    transform: translateZ(-8em) rotateX(-30deg) scaleX(1.25);
+}
+
+.rotY{
+    animation: ry 2s linear infinite;
+}
+@keyframes ry{
+
+    to{transform: rotateY(20deg);}
+}
+
+.rotX{
+    animation: rx 2s ease-in-out infinite;
+}
+@keyframes rx{
+    0%, 75%{transform: none;}
+    100%{transform: rotateX(-20deg);}
+}
+
+.ring{
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.dot{
+    position: absolute;
+    margin: -0.37em;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: 50%;
+    backface-visibility: hidden;
+    background: white;
+}
